@@ -55,3 +55,27 @@ body {
   margin-block-end: 12px;
   background: var(--mono-logo) no-repeat center / contain;
 }
+
+@media (min-width: 900px) {
+  .pf-v5-c-login {
+    display: grid;
+    grid-template-columns: minmax(320px, 40%) 1fr;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .pf-v5-c-login::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 1;
+    background: var(--mono-primary);
+  }
+
+  .pf-v5-c-login__container {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    width: min(440px, 90%);
+  }
+}
