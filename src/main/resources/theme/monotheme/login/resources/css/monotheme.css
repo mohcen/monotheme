@@ -11,3 +11,34 @@
   --mono-radius: 10px;
   --mono-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
+
+:root {
+  --pf-v5-global--primary-color--100: var(--mono-primary);
+  --pf-v5-global--primary-color--200: var(--mono-primary-hover);
+  --pf-v5-global--link--Color: var(--mono-primary);
+  --pf-v5-global--link--Color--hover: var(--mono-primary-hover);
+  --pf-v5-global--BorderRadius--sm: var(--mono-radius);
+  --pf-v5-global--FontFamily--text: var(--mono-font);
+  --pf-v5-global--FontFamily--heading: var(--mono-font);
+}
+
+body {
+  background: var(--mono-bg);
+  color: var(--mono-text);
+  font-family: var(--mono-font);
+}
+
+.pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--mono-primary);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--mono-primary-hover);
+  --pf-v5-c-button--m-primary--Color: var(--mono-on-primary);
+  --pf-v5-c-button--BorderRadius: 999px;
+}
+
+.pf-v5-c-form-control {
+  --pf-v5-c-form-control--BorderRadius: var(--mono-radius);
+}
+
+.pf-v5-c-form-control:focus-within {
+  --pf-v5-c-form-control--after--BorderBottomColor: var(--mono-accent);
+}
