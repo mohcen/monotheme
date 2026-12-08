@@ -42,3 +42,16 @@ body {
 .pf-v5-c-form-control:focus-within {
   --pf-v5-c-form-control--after--BorderBottomColor: var(--mono-accent);
 }
+
+:root {
+  --mono-logo: url("../img/logo.svg");
+  --mono-logo-height: 48px;
+}
+
+#kc-header-wrapper::before {
+  content: "";
+  display: block;
+  height: var(--mono-logo-height);
+  margin-block-end: 12px;
+  background: var(--mono-logo) no-repeat center / contain;
+}
