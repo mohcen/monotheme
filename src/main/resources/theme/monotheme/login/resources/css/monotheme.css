@@ -1,0 +1,13 @@
+:root {
+  --mono-primary: #3730a3;
+  --mono-primary-hover: #312e81;
+  --mono-on-primary: #ffffff;
+  --mono-accent: #14b8a6;
+  --mono-bg: #fafaf9;
+  --mono-surface: #ffffff;
+  --mono-text: #1c1917;
+  --mono-muted: #57534e;
+  --mono-border: #e7e5e4;
+  --mono-radius: 10px;
+  --mono-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
