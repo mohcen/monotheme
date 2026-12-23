@@ -1,0 +1,47 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - run: mvn -B package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: monotheme
+          path: target/monotheme.jar
+
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        keycloak: ["26.4.0", "26.8.3"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: monotheme
+          path: target
+      - run: >
+          docker run -d --name keycloak -p 8080:8080
+          -v "$PWD/target/monotheme.jar:/opt/keycloak/providers/monotheme.jar:ro"
+          -v "$PWD/.github/smoke/demo-realm.json:/opt/keycloak/data/import/demo-realm.json:ro"
+          quay.io/keycloak/keycloak:${{ matrix.keycloak }} start-dev --import-realm
+      - run: bash .github/smoke/check.sh http://localhost:8080
+      - if: failure()
+        run: docker logs keycloak
