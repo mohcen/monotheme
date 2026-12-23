@@ -1,0 +1,9 @@
+extraEnv: |
+  - name: MONOTHEME_PRIMARY_COLOR
+    value: "#0f766e"
+  - name: MONOTHEME_ACCENT_COLOR
+    value: "#f59e0b"
+  - name: MONOTHEME_LOGO_URL
+    value: "https://cdn.example.org/logo.svg"
+  - name: KC_SPI_THEME__WELCOME_THEME
+    value: "monotheme"

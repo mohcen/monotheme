@@ -1,0 +1,10 @@
+{
+  "attributes": {
+    "monotheme.primaryColor": "#0f766e",
+    "monotheme.accentColor": "#f59e0b",
+    "monotheme.layout": "split",
+    "monotheme.radius": "8",
+    "monotheme.tagline": "Partner portal",
+    "monotheme.logoUrl": "https://partner.example.org/logo.svg"
+  }
+}

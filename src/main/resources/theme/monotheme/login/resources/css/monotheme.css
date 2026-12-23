@@ -1,57 +1,147 @@
 :root {
-  --mono-primary: #3730a3;
-  --mono-primary-hover: #312e81;
-  --mono-on-primary: #ffffff;
-  --mono-accent: #14b8a6;
-  --mono-bg: #fafaf9;
-  --mono-surface: #ffffff;
-  --mono-text: #1c1917;
-  --mono-muted: #57534e;
-  --mono-border: #e7e5e4;
-  --mono-radius: 10px;
-  --mono-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono-columns: minmax(0, 1fr);
+  --mono-rows: auto 1fr;
+  --mono-areas: "header" "main";
+  --mono-align: stretch;
+  --mono-page: var(--mono-surface);
+  --mono-panel-align: center;
+  --mono-card: transparent;
+  --mono-card-shadow: none;
 }
 
-:root {
-  --pf-v5-global--primary-color--100: var(--mono-primary);
-  --pf-v5-global--primary-color--200: var(--mono-primary-hover);
-  --pf-v5-global--link--Color: var(--mono-primary);
-  --pf-v5-global--link--Color--hover: var(--mono-primary-hover);
-  --pf-v5-global--BorderRadius--sm: var(--mono-radius);
-  --pf-v5-global--FontFamily--text: var(--mono-font);
-  --pf-v5-global--FontFamily--heading: var(--mono-font);
+@media (min-width: 900px) {
+  :root {
+    --mono-columns: minmax(320px, 40%) minmax(0, 1fr);
+    --mono-rows: minmax(100vh, auto);
+    --mono-areas: "header main";
+    --mono-panel-align: start;
+  }
 }
 
-body {
-  background: var(--mono-bg);
+.login-pf body {
+  height: auto;
+  min-height: 100vh;
+  background: var(--mono-page);
   color: var(--mono-text);
   font-family: var(--mono-font);
 }
 
-.pf-v5-c-button.pf-m-primary {
-  --pf-v5-c-button--m-primary--BackgroundColor: var(--mono-primary);
-  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--mono-primary-hover);
-  --pf-v5-c-button--m-primary--Color: var(--mono-on-primary);
-  --pf-v5-c-button--BorderRadius: 999px;
+.pf-v5-c-login {
+  display: block;
+  min-height: 100vh;
+  padding: 0;
 }
 
-.pf-v5-c-form-control {
-  --pf-v5-c-form-control--BorderRadius: var(--mono-radius);
+.pf-v5-c-login__container {
+  display: grid;
+  grid-template-columns: var(--mono-columns);
+  grid-template-rows: var(--mono-rows);
+  grid-template-areas: var(--mono-areas);
+  align-content: var(--mono-align);
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  gap: 0;
+  margin: 0;
+  padding: 0;
 }
 
-.pf-v5-c-form-control:focus-within {
-  --pf-v5-c-form-control--after--BorderBottomColor: var(--mono-accent);
+.pf-v5-c-login__header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: var(--mono-panel-align);
+  margin: 0;
+  padding: 32px clamp(24px, 6vw, 72px);
+  background: var(--mono-panel);
 }
 
-:root {
-  --mono-logo: url("../img/logo.svg");
-  --mono-logo-height: 48px;
+#kc-header-wrapper {
+  max-width: 100%;
+  color: var(--mono-panel-text) !important;
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-align: var(--mono-panel-align);
+  text-transform: none;
 }
 
 #kc-header-wrapper::before {
   content: "";
   display: block;
   height: var(--mono-logo-height);
-  margin-block-end: 12px;
-  background: var(--mono-logo) no-repeat center / contain;
+  margin-block-end: 16px;
+  background: var(--mono-logo) no-repeat var(--mono-logo-position, center) / contain;
+}
+
+#kc-header-wrapper::after {
+  content: var(--mono-tagline);
+  display: block;
+  margin-block-start: 8px;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --mono-logo-position: left center;
+  }
+
+  :root[dir="rtl"] {
+    --mono-logo-position: right center;
+  }
+}
+
+.pf-v5-c-login__main {
+  grid-area: main;
+  align-self: center;
+  justify-self: center;
+  width: min(460px, 100% - 32px);
+  margin: 24px 0;
+  border-radius: calc(var(--mono-radius) * 1.5);
+  background: var(--mono-card);
+  box-shadow: var(--mono-card-shadow);
+}
+
+.pf-v5-c-login__main-header {
+  border-top: 0;
+}
+
+div.pf-v5-c-login__main-header:has(.pf-v5-c-login__main-header-utilities) {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 16px;
+}
+
+.pf-v5-c-login__main-header-utilities {
+  grid-column: 1;
+  order: -1;
+  justify-self: end;
+}
+
+.pf-v5-c-login__main-header > .pf-v5-c-title {
+  grid-column: 1;
+}
+
+.pf-v5-c-login__main-header .pf-v5-c-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.pf-v5-c-login__main-footer-band {
+  background: transparent;
+}
+
+.mono-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  font-size: 0.875rem;
+}
+
+.mono-footer a {
+  color: var(--mono-muted);
 }

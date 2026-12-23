@@ -1,0 +1,33 @@
+.pf-v5-c-masthead {
+  --pf-v5-c-masthead--BackgroundColor: var(--mono-primary);
+  --pf-v5-c-masthead--m-display-inline__content--BackgroundColor: var(--mono-primary);
+  color: var(--mono-on-primary);
+}
+
+.pf-v5-c-masthead :is(.pf-v5-c-masthead__content, .pf-v5-c-toolbar, .pf-v5-c-toolbar__content) {
+  background: transparent;
+}
+
+.pf-v5-c-masthead :is(.pf-v5-c-button.pf-m-plain, .pf-v5-c-menu-toggle) {
+  --pf-v5-c-button--m-plain--Color: var(--mono-on-primary);
+  --pf-v5-c-button--m-plain--hover--Color: var(--mono-on-primary);
+  --pf-v5-c-menu-toggle--Color: var(--mono-on-primary);
+  color: var(--mono-on-primary);
+}
+
+.pf-v5-c-masthead img[class*="brand"] {
+  content: var(--mono-logo);
+  width: auto;
+  height: min(var(--mono-logo-height), 40px);
+}
+
+.pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--Color: var(--mono-on-primary);
+  --pf-v5-c-button--m-primary--hover--Color: var(--mono-on-primary);
+  --pf-v5-c-button--m-primary--focus--Color: var(--mono-on-primary);
+  --pf-v5-c-button--m-primary--active--Color: var(--mono-on-primary);
+}
+
+.pf-v5-c-nav {
+  --pf-v5-c-nav__link--m-current--after--BorderColor: var(--mono-accent);
+}
