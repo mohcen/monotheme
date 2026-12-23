@@ -2,7 +2,7 @@
   "themes": [
     {
       "name": "monotheme",
-      "types": ["login", "email"]
+      "types": ["login", "email", "account"]
     }
   ]
 }
