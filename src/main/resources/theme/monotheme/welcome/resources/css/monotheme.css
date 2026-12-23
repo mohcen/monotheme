@@ -1,0 +1,18 @@
+body {
+  font-family: var(--mono-font);
+}
+
+.pf-v5-c-background-image {
+  background: var(--mono-panel);
+}
+
+.kc-brand {
+  content: var(--mono-logo);
+  width: auto;
+  height: var(--mono-logo-height);
+}
+
+.pf-v5-c-login__main {
+  border-radius: calc(var(--mono-radius) * 1.5);
+  background: var(--mono-surface);
+}
