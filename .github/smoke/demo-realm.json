@@ -1,0 +1,22 @@
+{
+  "realm": "demo",
+  "enabled": true,
+  "sslRequired": "none",
+  "displayName": "Demo",
+  "loginTheme": "monotheme",
+  "accountTheme": "monotheme",
+  "adminTheme": "monotheme",
+  "emailTheme": "monotheme",
+  "localizationTexts": {
+    "en": {
+      "monoImprintUrl": "https://example.org/imprint",
+      "monoHelpUrl": "javascript:alert(1)"
+    }
+  },
+  "attributes": {
+    "monotheme.primaryColor": "#0f766e",
+    "monotheme.radius": "99",
+    "monotheme.layout": "card",
+    "monotheme.logoSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 9 9\"><script>alert(1)</script><path d=\"M0 0h9v9z\"/></svg>"
+  }
+}
