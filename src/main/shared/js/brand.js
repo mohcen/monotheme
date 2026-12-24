@@ -7,7 +7,8 @@
   const base = script.src.split("/resources/")[0];
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = `${base}/realms/${realm[1]}/monotheme/brand.css`;
+  const client = new URLSearchParams(window.location.search).get("client_id");
+  link.href = `${base}/realms/${realm[1]}/monotheme/brand.css${client ? `?client=${encodeURIComponent(client)}` : ""}`;
   link.setAttribute("blocking", "render");
   document.head.append(link);
 })();

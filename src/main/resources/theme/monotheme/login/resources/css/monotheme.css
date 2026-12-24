@@ -145,3 +145,27 @@ div.pf-v5-c-login__main-header:has(.pf-v5-c-login__main-header-utilities) {
 .mono-footer a {
   color: var(--mono-muted);
 }
+
+.monogate-hint {
+  margin-block-start: 6px;
+  color: var(--mono-muted);
+}
+
+.monogate-error {
+  margin-block-start: 6px;
+  color: var(--pf-v5-global--danger-color--100);
+}
+
+.monogate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#code[autocomplete="one-time-code"] {
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.35em;
+  text-align: center;
+}

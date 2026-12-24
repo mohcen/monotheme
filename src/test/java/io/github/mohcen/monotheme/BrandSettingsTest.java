@@ -53,7 +53,20 @@ class BrandSettingsTest {
         assertNull(brand.logoUrl());
     }
 
+    @Test
+    void clientWinsOverRealm() {
+        Map<String, String> client = Map.of("monotheme.primaryColor", "#333333", "monotheme.logoUrl", "https://app.example.org/a.svg", "monotheme.radius", "wide");
+        Map<String, String> realm = Map.of("monotheme.primaryColor", "#111111", "monotheme.radius", "6",
+                "monotheme.logoSvg", "<svg xmlns=\"http://www.w3.org/2000/svg\"/>");
+        BrandSettings brand = BrandSettings.resolve(client::get, realm::get, key -> null, invalid::add);
+        assertEquals("#333333", brand.primary().hex());
+        assertEquals(6, brand.radius());
+        assertEquals("https://app.example.org/a.svg", brand.logoUrl());
+        assertNull(brand.logo());
+        assertEquals(List.of("client monotheme.radius"), invalid);
+    }
+
     private BrandSettings resolve(Map<String, String> realm, Map<String, String> server) {
-        return BrandSettings.resolve(realm::get, server::get, invalid::add);
+        return BrandSettings.resolve(key -> null, realm::get, server::get, invalid::add);
     }
 }

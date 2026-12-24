@@ -41,6 +41,6 @@ class BrandCssTest {
     }
 
     private static String css(Map<String, String> realm) {
-        return BrandCss.render(BrandSettings.resolve(realm::get, key -> null, key -> { }), "logo?v=1");
+        return BrandCss.render(BrandSettings.resolve(key -> null, realm::get, key -> null, key -> { }), "logo?v=1");
     }
 }

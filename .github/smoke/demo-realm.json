@@ -18,5 +18,18 @@
     "monotheme.radius": "99",
     "monotheme.layout": "card",
     "monotheme.logoSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 9 9\"><script>alert(1)</script><path d=\"M0 0h9v9z\"/></svg>"
-  }
+  },
+  "clients": [
+    {
+      "clientId": "shop",
+      "publicClient": true,
+      "redirectUris": [
+        "http://localhost/shop"
+      ],
+      "attributes": {
+        "monotheme.primaryColor": "#b45309",
+        "monotheme.helpUrl": "https://shop.example.org/help"
+      }
+    }
+  ]
 }
