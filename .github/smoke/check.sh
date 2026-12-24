@@ -39,6 +39,9 @@ logo=$(curl -sf "$realm/monotheme/logo")
 expect "$logo" "<path"
 refuse "$logo" "script"
 
+expect "$(curl -sf "$realm/monotheme/icon")" ">D</text>"
+expect "$(curl -sf "$realm/monotheme/icon?client=shop")" "#b45309"
+
 login=$(curl -sf "$realm/protocol/openid-connect/auth?client_id=account-console&response_type=code&scope=openid&redirect_uri=$realm/account/&code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM&code_challenge_method=S256")
 expect "$login" "js/brand.js"
 expect "$login" "https://example.org/imprint"
@@ -59,5 +62,13 @@ fonts=$(grep -oE '/resources/[^"]*login/monotheme/' <<< "$login" | head -1)fonts
 for font in inter-latin plus-jakarta-sans-latin space-grotesk-latin vazirmatn-arabic; do
   curl -sf -o /dev/null "$base$fonts/$font.woff2"
 done
+
+welcome=$(curl -sf "$base/" || true)
+if grep -q "monotheme" <<< "$welcome"; then
+  expect "$welcome" "realms/master/monotheme/brand.css"
+fi
+
+error=$(curl -s -H "Accept: text/html" "$base/nothing-here")
+expect "$error" "login/monotheme/css/monotheme.css"
 
 echo ok

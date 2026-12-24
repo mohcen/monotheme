@@ -8,7 +8,14 @@ A Keycloak theme you can brand without rebuilding it. Covers login, account cons
 mvn package
 ```
 
-Copy `target/monotheme.jar` to `/opt/keycloak/providers/`, run `kc.sh build`, then pick `monotheme` in Realm settings > Themes. The welcome page is a server option: `--spi-theme--welcome-theme=monotheme`.
+Copy `target/monotheme.jar` to `/opt/keycloak/providers/`, run `kc.sh build`, then pick `monotheme` in Realm settings > Themes. Two pages belong to the server and not to a realm. Set these options for them:
+
+| Page | Option |
+|---|---|
+| Welcome page | `KC_SPI_THEME__WELCOME_THEME=monotheme` |
+| Errors outside a realm, such as "Page not found" | `KC_SPI_THEME__DEFAULT=monotheme` |
+
+The second one also becomes the theme of every realm that has none selected.
 
 ## Presets
 
@@ -45,6 +52,10 @@ Set client attributes for one app, realm attributes for a realm, or environment 
 | `monotheme.logoHeight` | `MONOTHEME_LOGO_HEIGHT` | 16 to 120 |
 | `monotheme.logoSvg` | | SVG source, up to 50 KB |
 | `monotheme.logoImage` | | PNG or JPEG as base64, up to 100 KB and 1024 px |
+| `monotheme.iconUrl` | `MONOTHEME_ICON_URL` | https URL of the browser tab icon |
+| `monotheme.iconSvg`, `monotheme.iconImage` | | same rules as the logo |
+
+Without an icon, the tab shows the first letter of the realm name in the brand colour.
 
 Invalid values are ignored and logged once. Button text and link colours are adjusted to stay readable. Uploaded SVGs are stripped of scripts and external references, images are re-encoded.
 
@@ -65,13 +76,19 @@ The fonts are in the jar, nothing is loaded from outside. The browser only fetch
 
 Set `monotheme.imprintUrl`, `monotheme.privacyUrl` or `monotheme.helpUrl` (https) on the client or realm. For links per language, use `monoImprintUrl`, `monoPrivacyUrl` and `monoHelpUrl` in Realm settings > Localization.
 
+## Emails
+
+Emails use the colour, corners and logo of the app the user is signing in to, otherwise those of the realm. Mail programs do not show SVG files reliably, so an uploaded SVG logo is left out. Use `monotheme.logoImage` for emails.
+
+If you set `KC_SPI_EMAIL_TEMPLATE__PROVIDER`, use `monotheme` there, otherwise emails only get the `MONOTHEME_` colour and logo.
+
 ## Limits
 
-The consoles use the realm branding. Emails and the welcome page have no realm or app branding: emails use `MONOTHEME_PRIMARY_COLOR` and `MONOTHEME_LOGO_URL`, the welcome page keeps the default look.
+The consoles use the realm branding. The welcome page and errors outside a realm use the branding of the `master` realm.
 
 ## Registration pages
 
-The pages of [monogate](https://github.com/mohcen/monogate) are styled too.
+The pages of [monogate](https://github.com/mohcen/monogate) and [monotify](https://github.com/mohcen/monotify) are styled too.
 
 ## License
 
