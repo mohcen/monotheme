@@ -1,0 +1,67 @@
+:root:root {
+  --mono-layout: card;
+  --mono-latin: "Mono Plus Jakarta Sans";
+  --mono-primary: #0f766e;
+  --mono-primary-hover: #0b5f58;
+  --mono-link: #0f766e;
+  --mono-accent: #f59e9e;
+  --mono-bg: #e8f5ee;
+  --mono-surface: #ffffff;
+  --mono-text: #10302b;
+  --mono-on-bg: #10302b;
+  --mono-muted: #4d6b65;
+  --mono-border: #d9e9e2;
+  --mono-control: #f3faf6;
+  --mono-control-border: #74938b;
+  --mono-radius: 26px;
+  --mono-card-radius: 40px;
+  --mono-button-radius: 999px;
+  --mono-card-border: 0;
+  --mono-card-shadow: 0 30px 70px -30px color-mix(in srgb, var(--mono-primary) 45%, transparent);
+  --mono-page: var(--mono-bg);
+  --mono-blob: color-mix(in oklab, var(--mono-primary) 26%, var(--mono-bg));
+  --mono-blob-two: color-mix(in oklab, var(--mono-accent) 60%, var(--mono-bg));
+  --mono-panel:
+    radial-gradient(ellipse 60% 34% at 12% 104%, color-mix(in oklab, var(--mono-accent), var(--mono-primary) 25%), transparent 100%),
+    radial-gradient(circle at 92% 8%, color-mix(in oklab, var(--mono-primary), #ffffff 22%) 0 26%, transparent 26.4%),
+    radial-gradient(circle at 70% 120%, color-mix(in oklab, var(--mono-primary), #000000 28%) 0 48%, transparent 48.4%),
+    var(--mono-primary);
+}
+
+:root:root.pf-v5-theme-dark {
+  --mono-link: #6fd6c8;
+  --mono-bg: #0a1614;
+  --mono-surface: #11201d;
+  --mono-text: #e9f6f1;
+  --mono-on-bg: #e9f6f1;
+  --mono-muted: #9dbab2;
+  --mono-border: #1f3732;
+  --mono-control: #172a26;
+  --mono-control-border: #66867e;
+  --mono-blob: color-mix(in oklab, var(--mono-primary) 45%, var(--mono-bg));
+  --mono-blob-two: color-mix(in oklab, var(--mono-accent) 24%, var(--mono-bg));
+}
+
+.pf-v5-c-login::after,
+.pf-v5-c-login__container::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.pf-v5-c-login::after {
+  inset: auto auto -22vmax -14vmax;
+  width: 56vmax;
+  height: 50vmax;
+  border-radius: 58% 42% 38% 62% / 52% 60% 40% 48%;
+  background: var(--mono-blob);
+}
+
+.pf-v5-c-login__container::before {
+  inset: -18vmax -12vmax auto auto;
+  width: 44vmax;
+  height: 42vmax;
+  border-radius: 40% 60% 62% 38% / 46% 40% 60% 54%;
+  background: var(--mono-blob-two);
+}

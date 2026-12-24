@@ -1,0 +1,56 @@
+:root:root {
+  --mono-layout: split;
+  --mono-latin: "Mono Plus Jakarta Sans";
+  --mono-primary: #c2410c;
+  --mono-primary-hover: #a83508;
+  --mono-link: #b83b09;
+  --mono-accent: #fbbf24;
+  --mono-bg: #fffaf5;
+  --mono-surface: #fffcf8;
+  --mono-text: #23150d;
+  --mono-on-bg: #23150d;
+  --mono-muted: #6f5a4d;
+  --mono-border: #f0e2d6;
+  --mono-control-border: #a08a7c;
+  --mono-radius: 16px;
+  --mono-button-radius: 999px;
+  --mono-page:
+    radial-gradient(circle at 50% 112%, color-mix(in srgb, var(--mono-accent) 60%, transparent) 0 26vmax, transparent 26.1vmax),
+    radial-gradient(circle at 50% 112%, color-mix(in srgb, var(--mono-accent) 32%, transparent) 0 40vmax, transparent 40.1vmax),
+    radial-gradient(circle at 50% 112%, color-mix(in srgb, var(--mono-primary) 14%, transparent) 0 55vmax, transparent 55.1vmax),
+    var(--mono-bg);
+  --mono-panel:
+    radial-gradient(circle at 50% 74%, var(--mono-accent) 0 19%, transparent 19.3%),
+    radial-gradient(circle at 50% 74%, color-mix(in srgb, var(--mono-accent) 45%, transparent) 0 31%, transparent 31.3%),
+    radial-gradient(circle at 50% 74%, color-mix(in srgb, var(--mono-accent) 24%, transparent) 0 45%, transparent 45.3%),
+    linear-gradient(180deg, color-mix(in oklab, var(--mono-primary), #1b1036 72%), var(--mono-primary) 82%);
+  --mono-panel-text: #ffffff;
+}
+
+:root:root.pf-v5-theme-dark {
+  --mono-link: #ff9d6c;
+  --mono-bg: #140d09;
+  --mono-surface: #17100c;
+  --mono-text: #fbf3ec;
+  --mono-on-bg: #fbf3ec;
+  --mono-muted: #bfa899;
+  --mono-border: #35271f;
+  --mono-control: #211711;
+  --mono-control-border: #8d7667;
+  --mono-page:
+    radial-gradient(circle at 50% 112%, color-mix(in srgb, var(--mono-primary) 55%, transparent) 0 26vmax, transparent 26.1vmax),
+    radial-gradient(circle at 50% 112%, color-mix(in srgb, var(--mono-primary) 34%, transparent) 0 40vmax, transparent 40.1vmax),
+    radial-gradient(circle at 50% 112%, color-mix(in srgb, var(--mono-primary) 18%, transparent) 0 55vmax, transparent 55.1vmax),
+    var(--mono-bg);
+}
+
+.pf-v5-c-login__header::after {
+  content: "";
+  position: absolute;
+  inset: 74% 0 0;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--mono-primary), #1b1036 45%), color-mix(in oklab, var(--mono-primary), #1b1036 85%));
+}
+
+#kc-header-wrapper {
+  z-index: 1;
+}

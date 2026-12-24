@@ -1,0 +1,50 @@
+:root:root {
+  --mono-layout: card;
+  --mono-latin: "Mono Inter";
+  --mono-primary: #18181b;
+  --mono-primary-hover: #3f3f46;
+  --mono-on-primary: #ffffff;
+  --mono-link: #18181b;
+  --mono-accent: #71717a;
+  --mono-bg: #ffffff;
+  --mono-surface: #ffffff;
+  --mono-text: #09090b;
+  --mono-on-bg: #09090b;
+  --mono-muted: #5f5f69;
+  --mono-border: #e4e4e7;
+  --mono-control-border: #8f8f99;
+  --mono-radius: 8px;
+  --mono-title-size: 1.5rem;
+  --mono-title-weight: 650;
+  --mono-page:
+    radial-gradient(ellipse 60% 55% at 50% 45%, var(--mono-bg) 30%, transparent),
+    linear-gradient(var(--mono-border) 1px, transparent 1px) 50% 0 / 48px 48px,
+    linear-gradient(90deg, var(--mono-border) 1px, transparent 1px) 50% 0 / 48px 48px,
+    var(--mono-bg);
+  --mono-card-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+  --mono-panel:
+    linear-gradient(rgb(255 255 255 / 9%) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgb(255 255 255 / 9%) 1px, transparent 1px) 0 0 / 48px 48px,
+    #18181b;
+  --mono-panel-text: #ffffff;
+}
+
+:root:root.pf-v5-theme-dark {
+  --mono-primary: #fafafa;
+  --mono-primary-hover: #d4d4d8;
+  --mono-on-primary: #09090b;
+  --mono-link: #fafafa;
+  --mono-bg: #09090b;
+  --mono-surface: #0f0f12;
+  --mono-text: #fafafa;
+  --mono-on-bg: #fafafa;
+  --mono-muted: #a1a1aa;
+  --mono-border: #232328;
+  --mono-control: #0f0f12;
+  --mono-control-border: #6d6d78;
+}
+
+.pf-v5-c-login__main a:not(.pf-v5-c-button) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -1,12 +1,23 @@
+.pf-v5-c-form {
+  --pf-v5-c-form--GridGap: 18px;
+}
+
+.pf-v5-c-form__label-text {
+  color: var(--mono-text);
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
 .pf-v5-c-form-control {
-  --pf-v5-c-form-control--BorderRadius: var(--mono-radius);
-  --pf-v5-c-form-control--BackgroundColor: var(--mono-surface);
+  --pf-v5-c-form-control--BackgroundColor: var(--mono-control);
   --pf-v5-c-form-control--Color: var(--mono-text);
-  min-height: 44px;
+  --pf-v5-c-form-control--FontSize: 1rem;
+  min-height: 50px;
   align-items: center;
-  border: 1px solid var(--mono-control-border);
+  border: var(--mono-control-width, 1px) solid var(--mono-control-border);
   border-radius: var(--mono-radius);
-  transition: border-color 150ms, box-shadow 150ms;
+  background: var(--mono-control);
+  transition: border-color 160ms, box-shadow 160ms, background-color 160ms;
 }
 
 .pf-v5-c-form-control::before,
@@ -15,82 +26,163 @@
 }
 
 .pf-v5-c-form-control > :is(input, select) {
-  min-height: 42px;
+  min-height: 48px;
+  padding-inline: 16px;
   border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
   outline: 0;
+}
+
+.pf-v5-c-form-control > select {
+  padding-inline-end: 40px;
+}
+
+.pf-v5-c-form-control > select > option {
+  background: var(--mono-surface);
+  color: var(--mono-text);
+}
+
+.pf-v5-c-form-control > input:-webkit-autofill {
+  -webkit-text-fill-color: var(--mono-text);
+  box-shadow: 0 0 0 100px var(--mono-surface) inset;
+}
+
+.pf-v5-c-form-control:hover {
+  border-color: var(--mono-muted);
 }
 
 .pf-v5-c-form-control:focus-within {
   border-color: var(--mono-link);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mono-link) 30%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mono-link) 22%, transparent);
 }
 
-.pf-v5-c-form-control.pf-m-error {
-  border-color: var(--pf-v5-global--danger-color--100);
+.pf-v5-c-form-control:is(.pf-m-error, :has([aria-invalid="true"])) {
+  border-color: var(--mono-danger);
 }
 
 .pf-v5-c-input-group {
+  position: relative;
   gap: 0;
 }
 
-.pf-v5-c-input-group__item:not(:last-child) > .pf-v5-c-form-control {
-  border-start-end-radius: 0;
-  border-end-end-radius: 0;
+.pf-v5-c-input-group__item:not(:last-child) input {
+  padding-inline-end: 56px;
+}
+
+.pf-v5-c-input-group__item:not(:first-child) {
+  position: absolute;
+  inset-block: 5px;
+  inset-inline-end: 5px;
+  z-index: 1;
+  border: 0;
 }
 
 .pf-v5-c-input-group__item > .pf-v5-c-button.pf-m-control {
+  display: grid;
+  place-items: center;
+  width: 40px;
   height: 100%;
-  border: 1px solid var(--mono-control-border);
-  border-inline-start: 0;
-  border-radius: 0;
-  border-start-end-radius: var(--mono-radius);
-  border-end-end-radius: var(--mono-radius);
-  background: var(--mono-surface);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--mono-radius) * 0.7);
+  background: transparent;
   color: var(--mono-muted);
 }
 
+.pf-v5-c-input-group__item > .pf-v5-c-button.pf-m-control:hover {
+  background: color-mix(in srgb, var(--mono-text) 8%, transparent);
+  color: var(--mono-text);
+}
+
+.pf-v5-c-input-group__item > .pf-v5-c-button.pf-m-control::before,
 .pf-v5-c-input-group__item > .pf-v5-c-button.pf-m-control::after {
   border: 0;
 }
 
+.pf-v5-c-check {
+  align-items: center;
+}
+
+.pf-v5-c-check__input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--mono-primary);
+}
+
+.pf-v5-c-check__label {
+  color: var(--mono-text);
+  font-size: 0.875rem;
+}
+
 .pf-v5-c-button {
-  --pf-v5-c-button--BorderRadius: var(--mono-radius);
-  transition: background-color 150ms;
+  --pf-v5-c-button--BorderRadius: var(--mono-button-radius);
+  font-weight: 600;
+  transition: background-color 160ms, box-shadow 160ms, transform 160ms, filter 160ms;
 }
 
 .pf-v5-c-button.pf-m-block {
-  min-height: 44px;
+  min-height: 50px;
+  font-size: 1rem;
 }
 
 .pf-v5-c-button.pf-m-primary {
-  --pf-v5-c-button--BorderRadius: 999px;
-  --pf-v5-c-button--m-primary--BackgroundColor: var(--mono-primary);
-  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--mono-primary-hover);
-  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--mono-primary-hover);
-  --pf-v5-c-button--m-primary--active--BackgroundColor: var(--mono-primary-hover);
   --pf-v5-c-button--m-primary--Color: var(--mono-on-primary);
   --pf-v5-c-button--m-primary--hover--Color: var(--mono-on-primary);
   --pf-v5-c-button--m-primary--focus--Color: var(--mono-on-primary);
   --pf-v5-c-button--m-primary--active--Color: var(--mono-on-primary);
+  background: var(--mono-button);
+  box-shadow: var(--mono-button-shadow);
 }
 
-.pf-v5-c-button.pf-m-secondary {
-  --pf-v5-c-button--m-secondary--Color: var(--mono-link);
-  --pf-v5-c-button--m-secondary--after--BorderColor: var(--mono-link);
+.pf-v5-c-button.pf-m-primary:hover {
+  background: var(--mono-button-hover, var(--mono-primary-hover));
 }
 
-:is(a, button, .pf-v5-c-button):focus-visible {
+.pf-v5-c-button:active {
+  transform: translateY(1px);
+}
+
+.pf-v5-c-button:is(.pf-m-secondary, .pf-m-tertiary) {
+  --pf-v5-c-button--m-secondary--Color: var(--mono-text);
+  --pf-v5-c-button--m-secondary--hover--Color: var(--mono-text);
+  --pf-v5-c-button--m-tertiary--Color: var(--mono-text);
+  --pf-v5-c-button--m-tertiary--hover--Color: var(--mono-text);
+  border: var(--mono-control-width, 1px) solid var(--mono-border);
+  background: var(--mono-control);
+}
+
+.pf-v5-c-button:is(.pf-m-secondary, .pf-m-tertiary)::after {
+  border: 0;
+}
+
+.pf-v5-c-button:is(.pf-m-secondary, .pf-m-tertiary):hover {
+  border-color: var(--mono-control-border);
+}
+
+:is(a, button, input[type="checkbox"], .pf-v5-c-button):focus-visible {
   outline: 2px solid var(--mono-link);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .pf-v5-c-alert {
+  border: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
   border-radius: var(--mono-radius);
+  box-shadow: none;
+}
+
+.pf-v5-c-form__helper-text .pf-m-error {
+  --pf-v5-c-helper-text__item-text--Color: var(--mono-danger);
+  color: var(--mono-danger);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pf-v5-c-form-control,
-  .pf-v5-c-button {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

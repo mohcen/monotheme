@@ -26,11 +26,13 @@ refuse() {
 css=$(curl -sf "$realm/monotheme/brand.css")
 expect "$css" "--mono-primary: #0f766e;"
 expect "$css" "--mono-card-shadow"
-refuse "$css" "--mono-radius"
+refuse "$css" "99px"
+expect "$css" "--mono-layout: card"
 
 app=$(curl -sf "$realm/monotheme/brand.css?client=shop")
 expect "$app" "--mono-primary: #b45309;"
-expect "$app" "--mono-card-shadow"
+expect "$app" "--mono-layout: split"
+expect "$app" "sticky"
 expect "$(curl -sf "$realm/monotheme/brand.css?client=unknown")" "--mono-primary: #0f766e;"
 
 logo=$(curl -sf "$realm/monotheme/logo")
@@ -51,6 +53,11 @@ done
 
 for asset in $(grep -oE '/resources/[^"]*monotheme/(css|js)/[^"]+' <<< "$login"); do
   curl -sf -o /dev/null "$base$asset"
+done
+
+fonts=$(grep -oE '/resources/[^"]*login/monotheme/' <<< "$login" | head -1)fonts
+for font in inter-latin plus-jakarta-sans-latin space-grotesk-latin vazirmatn-arabic; do
+  curl -sf -o /dev/null "$base$fonts/$font.woff2"
 done
 
 echo ok

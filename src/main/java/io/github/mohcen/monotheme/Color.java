@@ -51,6 +51,26 @@ record Color(int red, int green, int blue) {
                 channel(blue, other.blue, share));
     }
 
+    Color rotate(double degrees) {
+        double r = red / 255.0;
+        double g = green / 255.0;
+        double b = blue / 255.0;
+        double max = Math.max(r, Math.max(g, b));
+        double min = Math.min(r, Math.min(g, b));
+        double chroma = max - min;
+        if (chroma == 0) {
+            return this;
+        }
+        double hue = max == r ? (g - b) / chroma : max == g ? (b - r) / chroma + 2 : (r - g) / chroma + 4;
+        double sector = (((hue + degrees / 60) % 6) + 6) % 6;
+        double middle = chroma * (1 - Math.abs(sector % 2 - 1));
+        double[][] sectors = {{chroma, middle, 0}, {middle, chroma, 0}, {0, chroma, middle},
+                {0, middle, chroma}, {middle, 0, chroma}, {chroma, 0, middle}};
+        double[] rgb = sectors[(int) sector];
+        return new Color((int) Math.round((rgb[0] + min) * 255), (int) Math.round((rgb[1] + min) * 255),
+                (int) Math.round((rgb[2] + min) * 255));
+    }
+
     String hex() {
         return String.format(Locale.ROOT, "#%02x%02x%02x", red, green, blue);
     }

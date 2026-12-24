@@ -1,0 +1,54 @@
+:root:root {
+  --mono-layout: card;
+  --mono-latin: "Mono Space Grotesk";
+  --mono-primary: #ffd60a;
+  --mono-primary-hover: #ffe14d;
+  --mono-on-primary: #111111;
+  --mono-link: #1d4ed8;
+  --mono-accent: #ff5c39;
+  --mono-bg: #f4f0e6;
+  --mono-surface: #ffffff;
+  --mono-text: #111111;
+  --mono-on-bg: #111111;
+  --mono-muted: #4d4a42;
+  --mono-border: #111111;
+  --mono-control-border: #111111;
+  --mono-control-width: 2px;
+  --mono-ink: #111111;
+  --mono-radius: 0px;
+  --mono-card-radius: 0px;
+  --mono-page:
+    conic-gradient(from 90deg at 50% 50%, var(--mono-accent) 0 25%, transparent 0) 100% 0 / 220px 220px no-repeat,
+    radial-gradient(circle at 0 100%, var(--mono-primary) 0 219px, transparent 220px) 0 100% / 440px 440px no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--mono-ink) 22%, transparent) 1.5px, transparent 2px) 0 0 / 26px 26px,
+    var(--mono-bg);
+  --mono-card-border: 2px solid var(--mono-ink);
+  --mono-card-shadow: 10px 10px 0 var(--mono-ink);
+  --mono-button-shadow: 4px 4px 0 var(--mono-ink);
+  --mono-panel:
+    conic-gradient(var(--mono-accent) 0 25%, transparent 0) 0 100% / 240px 240px no-repeat,
+    radial-gradient(circle at 100% 0, var(--mono-ink) 0 179px, transparent 180px),
+    var(--mono-primary);
+}
+
+:root:root.pf-v5-theme-dark {
+  --mono-link: #ffd60a;
+  --mono-bg: #131311;
+  --mono-surface: #1c1c19;
+  --mono-text: #f7f4ea;
+  --mono-on-bg: #f7f4ea;
+  --mono-muted: #bdb9ab;
+  --mono-border: #f7f4ea;
+  --mono-control: #131311;
+  --mono-control-border: #f7f4ea;
+  --mono-ink: #f7f4ea;
+}
+
+.pf-v5-c-button.pf-m-primary {
+  border: 2px solid var(--mono-ink);
+}
+
+.pf-v5-c-button.pf-m-primary:active {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}

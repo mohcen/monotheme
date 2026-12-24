@@ -1,43 +1,51 @@
 :root {
-  --mono-primary: #3730a3;
-  --mono-primary-hover: #312e81;
+  color-scheme: light;
+  --mono-primary: #5b3df5;
+  --mono-primary-hover: #4a2ee0;
   --mono-on-primary: #ffffff;
-  --mono-link: #3730a3;
-  --mono-accent: #14b8a6;
-  --mono-bg: #f5f5f4;
-  --mono-on-bg: #1c1917;
+  --mono-link: #5b3df5;
+  --mono-accent: #06b6d4;
+  --mono-bg: #f6f6fb;
+  --mono-on-bg: #15151f;
   --mono-surface: #ffffff;
-  --mono-text: #1c1917;
-  --mono-muted: #57534e;
-  --mono-border: #d6d3d1;
-  --mono-control-border: #857f7a;
-  --mono-radius: 10px;
-  --mono-font: "Inter", "Vazirmatn", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --mono-text: #15151f;
+  --mono-muted: #5d5d70;
+  --mono-border: #e6e6ef;
+  --mono-control: #ffffff;
+  --mono-control-border: #8d8da3;
+  --mono-danger: #c81e3a;
+  --mono-radius: 12px;
+  --mono-button-radius: var(--mono-radius);
+  --mono-card-radius: calc(var(--mono-radius) * 1.75);
   --mono-logo: url("../img/logo.svg");
-  --mono-logo-height: 48px;
-  --mono-tagline: "";
-  --mono-panel:
-    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--mono-accent) 45%, transparent), transparent 45%),
-    radial-gradient(circle at 0% 100%, color-mix(in srgb, #000000 35%, transparent), transparent 60%),
-    var(--mono-primary);
+  --mono-logo-height: 40px;
+  --mono-logo-width: 40px;
+  --mono-tagline: none;
+  --mono-panel: linear-gradient(135deg, var(--mono-primary), color-mix(in oklab, var(--mono-primary), #000000 35%));
   --mono-panel-text: var(--mono-on-primary);
+  --mono-button: var(--mono-primary);
+  --mono-button-shadow: none;
 }
 
 :root.pf-v5-theme-dark {
-  --mono-link: #a5a1e6;
-  --mono-bg: #0c0a09;
-  --mono-on-bg: #f5f5f4;
-  --mono-surface: #1c1917;
-  --mono-text: #f5f5f4;
-  --mono-muted: #a8a29e;
-  --mono-border: #44403c;
-  --mono-control-border: #8a837d;
+  color-scheme: dark;
+  --mono-logo: url("../img/logo-light.svg");
+  --mono-link: #a99bff;
+  --mono-bg: #0c0c13;
+  --mono-on-bg: #f4f4f8;
+  --mono-surface: #16161f;
+  --mono-text: #f4f4f8;
+  --mono-muted: #a6a6b8;
+  --mono-border: #2a2a37;
+  --mono-control: #1d1d28;
+  --mono-control-border: #74748a;
+  --mono-danger: #ff8a9a;
 }
 
-:root {
+:root:root {
   --pf-v5-global--primary-color--100: var(--mono-primary);
   --pf-v5-global--primary-color--200: var(--mono-primary-hover);
-  --pf-v5-global--active-color--100: var(--mono-accent);
+  --pf-v5-global--active-color--100: var(--mono-link);
   --pf-v5-global--link--Color: var(--mono-link);
   --pf-v5-global--link--Color--hover: var(--mono-link);
   --pf-v5-global--Color--100: var(--mono-text);
@@ -46,4 +54,11 @@
   --pf-v5-global--BorderRadius--sm: var(--mono-radius);
   --pf-v5-global--FontFamily--text: var(--mono-font);
   --pf-v5-global--FontFamily--heading: var(--mono-font);
+}
+
+:root:root.pf-v5-theme-dark {
+  --pf-v5-global--BackgroundColor--100: var(--mono-surface);
+  --pf-v5-global--BackgroundColor--200: var(--mono-bg);
+  --pf-v5-global--BackgroundColor--300: var(--mono-control);
+  --pf-v5-global--BackgroundColor--400: var(--mono-control);
 }

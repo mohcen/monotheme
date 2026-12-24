@@ -1,4 +1,5 @@
 body {
+  color: var(--mono-text);
   font-family: var(--mono-font);
 }
 
@@ -7,12 +8,18 @@ body {
 }
 
 .kc-brand {
-  content: var(--mono-logo);
   width: auto;
-  height: var(--mono-logo-height);
+  height: 56px;
+  content: var(--mono-logo);
 }
 
 .pf-v5-c-login__main {
-  border-radius: calc(var(--mono-radius) * 1.5);
+  border-radius: var(--mono-card-radius);
   background: var(--mono-surface);
+  box-shadow: 0 30px 80px -24px rgb(0 0 0 / 45%);
+}
+
+.pf-v5-c-login__main .pf-v5-c-title {
+  font-weight: 700;
+  letter-spacing: var(--mono-tracking);
 }

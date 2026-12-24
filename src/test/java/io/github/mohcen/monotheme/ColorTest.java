@@ -37,6 +37,14 @@ class ColorTest {
     }
 
     @Test
+    void rotatesTheHue() {
+        assertEquals("#ffff00", Color.parse("#ff0000").rotate(60).hex());
+        assertEquals("#00ff00", Color.parse("#ff0000").rotate(120).hex());
+        assertEquals("#ff00ff", Color.parse("#ff0000").rotate(-60).hex());
+        assertEquals("#777777", Color.parse("#777777").rotate(90).hex());
+    }
+
+    @Test
     void keepsAReadableColour() {
         Color color = Color.parse("#3730a3");
         assertEquals(color, color.readableOn(Color.WHITE));
