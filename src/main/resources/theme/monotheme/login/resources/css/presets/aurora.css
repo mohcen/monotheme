@@ -1,0 +1,35 @@
+:root:root {
+  --mono-layout: card;
+  --mono-latin: "Mono Plus Jakarta Sans";
+  --mono-primary: #5b3df5;
+  --mono-primary-hover: #4a2ee0;
+  --mono-link: #5b3df5;
+  --mono-accent: #06b6d4;
+  --mono-radius: 14px;
+  --mono-page:
+    radial-gradient(60vw 60vw at 8% 0%, color-mix(in srgb, var(--mono-primary) 42%, transparent), transparent 62%),
+    radial-gradient(55vw 55vw at 100% 18%, color-mix(in srgb, var(--mono-accent) 45%, transparent), transparent 60%),
+    radial-gradient(60vw 50vw at 60% 110%, color-mix(in oklab, var(--mono-primary), #ff5fa2 65%), transparent 58%),
+    var(--mono-bg);
+  --mono-card: color-mix(in srgb, var(--mono-surface) 86%, transparent);
+  --mono-card-border: 1px solid color-mix(in srgb, #ffffff 65%, transparent);
+  --mono-card-shadow: 0 30px 80px -24px rgb(30 20 90 / 35%);
+  --mono-button: linear-gradient(135deg, var(--mono-primary), var(--mono-primary-hover));
+  --mono-button-shadow: 0 10px 24px -10px var(--mono-primary);
+  --mono-panel:
+    radial-gradient(circle at 100% 0%, var(--mono-accent), transparent 55%),
+    radial-gradient(circle at 0% 100%, color-mix(in oklab, var(--mono-primary), #ff5fa2 60%), transparent 60%),
+    var(--mono-primary);
+}
+
+:root:root.pf-v5-theme-dark {
+  --mono-link: #a99bff;
+  --mono-page:
+    radial-gradient(60vw 60vw at 8% 0%, color-mix(in srgb, var(--mono-primary) 50%, transparent), transparent 62%),
+    radial-gradient(55vw 55vw at 100% 18%, color-mix(in srgb, var(--mono-accent) 26%, transparent), transparent 60%),
+    radial-gradient(60vw 50vw at 60% 110%, color-mix(in srgb, color-mix(in oklab, var(--mono-primary), #ff5fa2 65%) 34%, transparent), transparent 58%),
+    var(--mono-bg);
+  --mono-card: color-mix(in srgb, var(--mono-surface) 82%, transparent);
+  --mono-card-border: 1px solid rgb(255 255 255 / 10%);
+  --mono-card-shadow: 0 30px 80px -20px rgb(0 0 0 / 60%);
+}
