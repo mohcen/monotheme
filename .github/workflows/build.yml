@@ -41,7 +41,7 @@ jobs:
           docker run -d --name keycloak -p 8080:8080
           -v "$PWD/target/monotheme.jar:/opt/keycloak/providers/monotheme.jar:ro"
           -v "$PWD/.github/smoke/demo-realm.json:/opt/keycloak/data/import/demo-realm.json:ro"
-          quay.io/keycloak/keycloak:${{ matrix.keycloak }} start-dev --import-realm
+          quay.io/keycloak/keycloak:${{ matrix.keycloak }} start-dev --import-realm --spi-theme--default=monotheme --spi-theme--welcome-theme=monotheme
       - run: bash .github/smoke/check.sh http://localhost:8080
       - if: failure()
         run: docker logs keycloak
