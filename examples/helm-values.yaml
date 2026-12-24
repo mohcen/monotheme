@@ -1,4 +1,6 @@
 extraEnv: |
+  - name: MONOTHEME_PRESET
+    value: "graphite"
   - name: MONOTHEME_PRIMARY_COLOR
     value: "#0f766e"
   - name: MONOTHEME_ACCENT_COLOR
