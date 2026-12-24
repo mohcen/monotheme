@@ -1,0 +1,58 @@
+:root:root:root {
+  --mono-columns: minmax(0, 1fr);
+  --mono-rows: auto 1fr;
+  --mono-areas: "header" "main";
+  --mono-align: stretch;
+  --mono-panel-fill: var(--mono-panel);
+  --mono-panel-align: start;
+  --mono-panel-padding: 76px 24px 24px;
+  --mono-panel-margin: 12px 12px 0;
+  --mono-panel-radius: var(--mono-card-radius);
+  --mono-header-text: var(--mono-panel-text);
+  --mono-logo: url("../img/logo-light.svg");
+  --mono-logo-position: left center;
+  --mono-page: var(--mono-surface);
+  --mono-card: transparent;
+  --mono-card-border: 0;
+  --mono-card-shadow: none;
+}
+
+:root:root[dir="rtl"] {
+  --mono-logo-position: right center;
+}
+
+@media (min-width: 960px) {
+  :root:root:root {
+    --mono-columns: minmax(380px, 46%) minmax(0, 1fr);
+    --mono-rows: minmax(100vh, auto);
+    --mono-areas: "header main";
+    --mono-panel-padding: 40px;
+    --mono-panel-margin: 16px;
+    --mono-tagline-size: clamp(2rem, 3.4vw, 3.25rem);
+    --mono-tagline-weight: 700;
+    --mono-tagline-tracking: var(--mono-tracking);
+  }
+
+  .pf-v5-c-login__header {
+    position: sticky;
+    inset-block-start: 16px;
+    align-self: start;
+    height: calc(100vh - 32px);
+  }
+
+  #kc-header-wrapper::after {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    line-height: 1.15;
+  }
+
+  :root:is(:lang(fa), :lang(ar)) #kc-header-wrapper::after {
+    line-height: 1.5;
+  }
+}
+
+.pf-v5-c-login::after,
+.pf-v5-c-login__container::before {
+  display: none;
+}

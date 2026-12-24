@@ -1,0 +1,21 @@
+:root:root:root {
+  --mono-columns: minmax(0, 1fr);
+  --mono-rows: auto auto;
+  --mono-areas: "header" "main";
+  --mono-align: center;
+  --mono-panel-fill: none;
+  --mono-panel-align: center;
+  --mono-panel-padding: 80px 24px 0;
+  --mono-panel-margin: 0;
+  --mono-panel-radius: 0;
+  --mono-header-text: var(--mono-on-bg);
+  --mono-logo-position: center;
+  --mono-card: transparent;
+  --mono-card-border: 0;
+  --mono-card-shadow: none;
+  --mono-card-width: 420px;
+}
+
+.pf-v5-c-login__header::after {
+  display: none;
+}
