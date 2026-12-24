@@ -1,74 +1,80 @@
 package io.github.mohcen.monotheme;
 
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 final class BrandCss {
 
-    private static final Color DARK_SURFACE = Color.parse("#1c1917");
+    private static final Color LIGHT_SURFACE = Color.parse("#f3f3ee");
+    private static final Color DARK_SURFACE = Color.parse("#232330");
+    private static final Pattern LAYOUT = Pattern.compile("--mono-layout:\\s*([a-z]+)");
 
     private BrandCss() {
     }
 
+    static Layout layout(BrandSettings brand, String preset) {
+        if (brand.layout() != null) {
+            return brand.layout();
+        }
+        Matcher matcher = LAYOUT.matcher(preset);
+        return matcher.find() ? Layout.parse(matcher.group(1)) : Layout.CARD;
+    }
+
     static String render(BrandSettings brand, String logoPath) {
+        StringBuilder all = new StringBuilder();
         StringBuilder light = new StringBuilder();
         StringBuilder dark = new StringBuilder();
         if (brand.primary() != null) {
             Color primary = brand.primary();
             Color text = primary.textOn();
             Color away = text.equals(Color.WHITE) ? new Color(0, 0, 0) : Color.WHITE;
-            put(light, "primary", primary.hex());
-            put(light, "primary-hover", primary.mix(away, 0.15).hex());
-            put(light, "on-primary", text.hex());
-            put(light, "link", primary.readableOn(Color.WHITE).hex());
+            put(all, "primary", primary.hex());
+            put(all, "primary-hover", primary.mix(away, 0.15).hex());
+            put(all, "on-primary", text.hex());
+            put(light, "link", primary.readableOn(LIGHT_SURFACE).hex());
             put(dark, "link", primary.readableOn(DARK_SURFACE).hex());
+            put(all, "panel-text", text.hex());
         }
         if (brand.accent() != null) {
-            put(light, "accent", brand.accent().hex());
+            put(all, "accent", brand.accent().hex());
+        } else if (brand.primary() != null) {
+            put(all, "accent", brand.primary().rotate(-45).mix(Color.WHITE, 0.4).hex());
         }
         if (brand.background() != null) {
             put(light, "bg", brand.background().hex());
             put(light, "on-bg", brand.background().textOn().hex());
-            put(dark, "bg", "#0c0a09");
-            put(dark, "on-bg", "#f5f5f4");
         }
         if (brand.radius() != null) {
-            put(light, "radius", brand.radius() + "px");
+            put(all, "radius", brand.radius() + "px");
+            put(all, "button-radius", "var(--mono-radius)");
+            put(all, "card-radius", "calc(var(--mono-radius) * 1.75)");
+        }
+        if (brand.logo() != null || brand.logoUrl() != null) {
+            put(all, "logo", "url(" + string(brand.logo() != null ? logoPath : brand.logoUrl()) + ")");
+            put(all, "logo-width", "100%");
         }
         if (brand.logoHeight() != null) {
-            put(light, "logo-height", brand.logoHeight() + "px");
-        }
-        if (brand.logo() != null) {
-            put(light, "logo", "url(" + string(logoPath) + ")");
-        } else if (brand.logoUrl() != null) {
-            put(light, "logo", "url(" + string(brand.logoUrl()) + ")");
+            put(all, "logo-height", brand.logoHeight() + "px");
         }
         if (brand.tagline() != null) {
-            put(light, "tagline", string(brand.tagline()));
+            put(all, "tagline", string(brand.tagline()));
         }
         if (Boolean.FALSE.equals(brand.gradient())) {
-            put(light, "panel", "var(--mono-primary)");
+            put(all, "page", "var(--mono-bg)");
+            put(all, "panel", "var(--mono-primary)");
+            put(all, "button", "var(--mono-primary)");
         }
-        if (brand.layout() != null && brand.layout() != Layout.SPLIT) {
-            centred(light, brand.layout());
+        if (Boolean.FALSE.equals(brand.showName())) {
+            put(all, "name-size", "0");
         }
-        return block(":root:root", light) + block(":root.pf-v5-theme-dark", dark);
+        return block(":root:root:root", all)
+                + block(":root:root:root:not(.pf-v5-theme-dark)", light)
+                + block(":root:root:root.pf-v5-theme-dark", dark);
     }
 
-    private static void centred(StringBuilder css, Layout layout) {
-        put(css, "columns", "minmax(0, 1fr)");
-        put(css, "rows", "auto auto");
-        put(css, "areas", "\"header\" \"main\"");
-        put(css, "align", "center");
-        put(css, "panel", "none");
-        put(css, "panel-text", "var(--mono-on-bg)");
-        put(css, "panel-align", "center");
-        put(css, "logo-position", "center");
-        put(css, "page", "var(--mono-bg)");
-        if (layout == Layout.CARD) {
-            put(css, "card", "var(--mono-surface)");
-            put(css, "card-shadow", "0 12px 40px rgb(0 0 0 / 12%)");
-        } else {
-            put(css, "page", "var(--mono-surface)");
-            put(css, "panel-text", "var(--mono-text)");
-        }
+    static String file(Layout layout) {
+        return "css/layouts/" + layout.name().toLowerCase(Locale.ROOT) + ".css";
     }
 
     static String string(String value) {

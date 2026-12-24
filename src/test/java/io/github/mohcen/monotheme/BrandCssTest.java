@@ -34,10 +34,12 @@ class BrandCssTest {
     }
 
     @Test
-    void layoutsChangeOnlyVariables() {
-        assertEquals("", css(Map.of("monotheme.layout", "split")));
-        assertTrue(css(Map.of("monotheme.layout", "card")).contains("--mono-card-shadow"));
-        assertTrue(css(Map.of("monotheme.layout", "minimal")).contains("--mono-page: var(--mono-surface)"));
+    void presetPicksTheLayoutUnlessSet() {
+        BrandSettings plain = BrandSettings.resolve(key -> null, key -> null, key -> null, key -> { });
+        BrandSettings split = BrandSettings.resolve(key -> null, Map.of("monotheme.layout", "split")::get, key -> null, key -> { });
+        assertEquals(Layout.MINIMAL, BrandCss.layout(plain, ":root { --mono-layout: minimal; }"));
+        assertEquals(Layout.CARD, BrandCss.layout(plain, ""));
+        assertEquals(Layout.SPLIT, BrandCss.layout(split, ":root { --mono-layout: minimal; }"));
     }
 
     private static String css(Map<String, String> realm) {

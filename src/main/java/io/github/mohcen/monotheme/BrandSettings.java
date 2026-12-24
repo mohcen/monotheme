@@ -8,6 +8,7 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 record BrandSettings(
+        String preset,
         Color primary,
         Color accent,
         Color background,
@@ -15,6 +16,7 @@ record BrandSettings(
         Integer logoHeight,
         Layout layout,
         Boolean gradient,
+        Boolean showName,
         String tagline,
         String logoUrl,
         Logo logo) {
@@ -32,6 +34,7 @@ record BrandSettings(
     private BrandSettings over(BrandSettings base) {
         boolean ownLogo = logo != null || logoUrl != null;
         return new BrandSettings(
+                first(preset, base.preset),
                 first(primary, base.primary),
                 first(accent, base.accent),
                 first(background, base.background),
@@ -39,6 +42,7 @@ record BrandSettings(
                 first(logoHeight, base.logoHeight),
                 first(layout, base.layout),
                 first(gradient, base.gradient),
+                first(showName, base.showName),
                 first(tagline, base.tagline),
                 ownLogo ? logoUrl : base.logoUrl,
                 ownLogo ? logo : base.logo);
@@ -50,6 +54,7 @@ record BrandSettings(
 
     private static BrandSettings read(Source source) {
         return new BrandSettings(
+                source.get("preset", BrandSettings::presetName),
                 source.get("primaryColor", Color::parse),
                 source.get("accentColor", Color::parse),
                 source.get("backgroundColor", Color::parse),
@@ -57,6 +62,7 @@ record BrandSettings(
                 source.get("logoHeight", value -> number(value, 16, 120)),
                 source.get("layout", Layout::parse),
                 source.get("gradient", BrandSettings::onOff),
+                source.get("showName", BrandSettings::onOff),
                 source.get("tagline", BrandSettings::text),
                 source.get("logoUrl", BrandSettings::httpsUrl),
                 source.server ? null : readLogo(source));
@@ -82,6 +88,13 @@ record BrandSettings(
             case "off" -> false;
             default -> throw new IllegalArgumentException("expected on or off");
         };
+    }
+
+    private static String presetName(String value) {
+        if (!value.matches("[a-z][a-z0-9-]{0,30}")) {
+            throw new IllegalArgumentException("not a preset name");
+        }
+        return value;
     }
 
     private static String text(String value) {

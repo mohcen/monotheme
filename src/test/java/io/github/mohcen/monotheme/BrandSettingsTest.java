@@ -36,7 +36,7 @@ class BrandSettingsTest {
 
     @ParameterizedTest
     @CsvSource({
-            "radius,25", "radius,-1", "radius,1px", "logoHeight,15", "layout,wide", "gradient,maybe",
+            "radius,25", "preset,../secret", "preset,A", "showName,no", "radius,-1", "radius,1px", "logoHeight,15", "layout,wide", "gradient,maybe",
             "logoUrl,http://example.org/a.svg", "logoUrl,javascript:alert(1)", "logoUrl,https://user@example.org/a",
             "logoUrl,//example.org/a", "logoSvg,<html/>", "logoImage,abc"})
     void reportsInvalidValues(String key, String value) {
