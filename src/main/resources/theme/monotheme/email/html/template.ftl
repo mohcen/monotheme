@@ -8,31 +8,47 @@
   <#local primary = "#" + primary[1] + primary[1] + primary[2] + primary[2] + primary[3] + primary[3]>
 </#if>
 <#if !primary?matches("#[0-9a-f]{6}")>
-  <#local primary = "#3730a3">
+  <#local primary = "#5b3df5">
 </#if>
 <#local onPrimary = ((hex(primary, 1) * 299 + hex(primary, 3) * 587 + hex(primary, 5) * 114) / 1000 > 150)?then("#1c1917", "#ffffff")>
 <#local logo = properties.monoLogo!"">
 <#local direction = (ltr)?then("ltr", "rtl")>
+<#local font = (ltr)?then("'Plus Jakarta Sans',Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif", "Vazirmatn,system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif")>
 <!doctype html>
 <html lang="${locale.language}" dir="${direction}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <style>
+    .mono-text p { margin: 0 0 18px; }
+    .mono-text p:last-child { margin-bottom: 0; }
+    .mono-text a { color: ${primary}; }
+    .mono-text p > a:only-child { display: inline-block; padding: 13px 24px; border-radius: 12px; background: ${primary}; color: ${onPrimary}; font-weight: 600; text-decoration: none; }
+    @media (prefers-color-scheme: dark) {
+      .mono-page { background: #0c0c13 !important; }
+      .mono-card { background: #16161f !important; border-color: #2a2a37 !important; }
+      .mono-name, .mono-text { color: #f4f4f8 !important; }
+    }
+  </style>
 </head>
-<body style="margin:0;padding:0;background:#f5f5f4;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f4;">
+<body class="mono-page" style="margin:0;padding:0;background:#f4f4f9;">
+  <table role="presentation" class="mono-page" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f9;">
     <tr>
-      <td align="center" style="padding:32px 16px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:12px;overflow:hidden;">
+      <td align="center" style="padding:40px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
           <tr>
-            <td style="padding:24px 32px;background:${primary};color:${onPrimary};font:600 20px/1.3 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;">
-              <#if logo?matches("https://[^\\s\"'<>]+")><img src="${logo}" alt="" height="36" style="display:block;height:36px;border:0;margin-bottom:12px;"></#if>
+            <td class="mono-name" align="center" style="padding:0 0 24px;color:#15151f;font:700 20px/1.4 ${font};">
+              <#if logo?matches("https://[^\\s\"'<>]+")><img src="${logo}" alt="" height="40" style="display:block;height:40px;margin:0 auto 12px;border:0;"></#if>
               ${realmName!}
             </td>
           </tr>
           <tr>
-            <td dir="${direction}" style="padding:24px 32px 32px;color:#1c1917;font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;">
-              <#nested>
+            <td class="mono-card" style="background:#ffffff;border:1px solid #e6e6ef;border-radius:24px;overflow:hidden;">
+              <div class="mono-text" dir="${direction}" style="padding:34px 36px 38px;color:#15151f;font:16px/1.65 ${font};">
+                <#nested>
+              </div>
             </td>
           </tr>
         </table>
