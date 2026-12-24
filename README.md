@@ -12,9 +12,9 @@ Copy `target/monotheme.jar` to `/opt/keycloak/providers/`, run `kc.sh build`, th
 
 ## Branding
 
-Set realm attributes, or environment variables for the whole server. The realm wins. Realm changes show on the next page load, environment variables need a restart.
+Set client attributes for one app, realm attributes for a realm, or environment variables for the whole server. The app wins over the realm, the realm over the server. Client and realm changes show on the next page load, environment variables need a restart.
 
-| Realm attribute | Environment variable | Value |
+| Client or realm attribute | Environment variable | Value |
 |---|---|---|
 | `monotheme.primaryColor` | `MONOTHEME_PRIMARY_COLOR` | `#rrggbb` |
 | `monotheme.accentColor` | `MONOTHEME_ACCENT_COLOR` | `#rrggbb` |
@@ -34,11 +34,15 @@ Invalid values are ignored and logged once. Button text and link colours are adj
 
 ## Footer links
 
-Add `monoImprintUrl`, `monoPrivacyUrl` or `monoHelpUrl` (https) in Realm settings > Localization, per language if needed.
+Set `monotheme.imprintUrl`, `monotheme.privacyUrl` or `monotheme.helpUrl` (https) on the client or realm. For links per language, use `monoImprintUrl`, `monoPrivacyUrl` and `monoHelpUrl` in Realm settings > Localization.
 
 ## Limits
 
-Emails and the welcome page have no realm branding: emails use `MONOTHEME_PRIMARY_COLOR` and `MONOTHEME_LOGO_URL`, the welcome page keeps the default look.
+The consoles use the realm branding. Emails and the welcome page have no realm or app branding: emails use `MONOTHEME_PRIMARY_COLOR` and `MONOTHEME_LOGO_URL`, the welcome page keeps the default look.
+
+## Registration pages
+
+The pages of [monogate](https://github.com/mohcen/monogate) are styled too.
 
 ## License
 
