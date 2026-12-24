@@ -19,23 +19,29 @@ record BrandSettings(
         String logoUrl,
         Logo logo) {
 
-    static BrandSettings resolve(UnaryOperator<String> realm, UnaryOperator<String> server, Consumer<String> invalid) {
-        Source realmSource = new Source(key -> realm.apply("monotheme." + key), "monotheme.", false, invalid);
-        Source serverSource = new Source(key -> server.apply(envName(key)), "", true, invalid);
-        BrandSettings own = read(realmSource);
-        BrandSettings base = read(serverSource);
-        boolean ownLogo = own.logo != null || own.logoUrl != null;
+    private static final String PREFIX = "monotheme.";
+
+    static BrandSettings resolve(UnaryOperator<String> client, UnaryOperator<String> realm, UnaryOperator<String> server,
+                                 Consumer<String> invalid) {
+        BrandSettings app = read(new Source(key -> client.apply(PREFIX + key), "client " + PREFIX, false, invalid));
+        BrandSettings own = read(new Source(key -> realm.apply(PREFIX + key), PREFIX, false, invalid));
+        BrandSettings base = read(new Source(key -> server.apply(envName(key)), "", true, invalid));
+        return app.over(own.over(base));
+    }
+
+    private BrandSettings over(BrandSettings base) {
+        boolean ownLogo = logo != null || logoUrl != null;
         return new BrandSettings(
-                first(own.primary, base.primary),
-                first(own.accent, base.accent),
-                first(own.background, base.background),
-                first(own.radius, base.radius),
-                first(own.logoHeight, base.logoHeight),
-                first(own.layout, base.layout),
-                first(own.gradient, base.gradient),
-                first(own.tagline, base.tagline),
-                ownLogo ? own.logoUrl : base.logoUrl,
-                own.logo);
+                first(primary, base.primary),
+                first(accent, base.accent),
+                first(background, base.background),
+                first(radius, base.radius),
+                first(logoHeight, base.logoHeight),
+                first(layout, base.layout),
+                first(gradient, base.gradient),
+                first(tagline, base.tagline),
+                ownLogo ? logoUrl : base.logoUrl,
+                ownLogo ? logo : base.logo);
     }
 
     static String envName(String key) {
