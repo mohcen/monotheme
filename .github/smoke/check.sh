@@ -28,6 +28,11 @@ expect "$css" "--mono-primary: #0f766e;"
 expect "$css" "--mono-card-shadow"
 refuse "$css" "--mono-radius"
 
+app=$(curl -sf "$realm/monotheme/brand.css?client=shop")
+expect "$app" "--mono-primary: #b45309;"
+expect "$app" "--mono-card-shadow"
+expect "$(curl -sf "$realm/monotheme/brand.css?client=unknown")" "--mono-primary: #0f766e;"
+
 logo=$(curl -sf "$realm/monotheme/logo")
 expect "$logo" "<path"
 refuse "$logo" "script"
@@ -36,6 +41,9 @@ login=$(curl -sf "$realm/protocol/openid-connect/auth?client_id=account-console&
 expect "$login" "js/brand.js"
 expect "$login" "https://example.org/imprint"
 refuse "$login" "javascript:alert"
+
+shop=$(curl -sf "$realm/protocol/openid-connect/auth?client_id=shop&response_type=code&scope=openid&redirect_uri=http://localhost/shop")
+expect "$shop" "https://shop.example.org/help"
 
 for page in realms/demo/account/ admin/demo/console/; do
   expect "$(curl -sf "$base/$page")" "css/console.css"
