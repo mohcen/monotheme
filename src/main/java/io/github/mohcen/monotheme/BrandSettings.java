@@ -19,7 +19,9 @@ record BrandSettings(
         Boolean showName,
         String tagline,
         String logoUrl,
-        Logo logo) {
+        Logo logo,
+        String iconUrl,
+        Logo icon) {
 
     private static final String PREFIX = "monotheme.";
 
@@ -33,6 +35,7 @@ record BrandSettings(
 
     private BrandSettings over(BrandSettings base) {
         boolean ownLogo = logo != null || logoUrl != null;
+        boolean ownIcon = icon != null || iconUrl != null;
         return new BrandSettings(
                 first(preset, base.preset),
                 first(primary, base.primary),
@@ -45,7 +48,9 @@ record BrandSettings(
                 first(showName, base.showName),
                 first(tagline, base.tagline),
                 ownLogo ? logoUrl : base.logoUrl,
-                ownLogo ? logo : base.logo);
+                ownLogo ? logo : base.logo,
+                ownIcon ? iconUrl : base.iconUrl,
+                ownIcon ? icon : base.icon);
     }
 
     static String envName(String key) {
@@ -65,12 +70,14 @@ record BrandSettings(
                 source.get("showName", BrandSettings::onOff),
                 source.get("tagline", BrandSettings::text),
                 source.get("logoUrl", BrandSettings::httpsUrl),
-                source.server ? null : readLogo(source));
+                source.server ? null : readLogo(source, "logo"),
+                source.get("iconUrl", BrandSettings::httpsUrl),
+                source.server ? null : readLogo(source, "icon"));
     }
 
-    private static Logo readLogo(Source source) {
-        Logo image = source.get("logoImage", ImageCleaner::clean);
-        return image != null ? image : source.get("logoSvg",
+    private static Logo readLogo(Source source, String kind) {
+        Logo image = source.get(kind + "Image", ImageCleaner::clean);
+        return image != null ? image : source.get(kind + "Svg",
                 value -> new Logo("image/svg+xml", SvgSanitizer.clean(value).getBytes(StandardCharsets.UTF_8)));
     }
 
